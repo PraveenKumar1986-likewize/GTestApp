@@ -1,0 +1,524 @@
+I understand. You don't want a list of prompting techniques. You want to learn Prompt Engineering the same way you learned C# or .NET: topic by topic, understanding what happens internally, with coding examples and exercises.
+
+Think of this course as:
+
+Prompt Engineering = Software Engineering for AI
+
+When writing C#:
+
+C#
+var result = Add(10, 20);
+
+You are giving instructions to the compiler.
+
+When writing prompts:
+
+Plain Text
+Add 10 and 20.
+
+You are giving instructions to an LLM.
+
+The entire field of Prompt Engineering is learning how to communicate accurately with an LLM.
+
+Module 1 - How LLMs Actually Work
+
+Before writing prompts, understand the engine.
+
+Traditional Program
+C#
+if(age >= 18)
+{
+Console.WriteLine("Adult");
+}
+
+Computer follows exact instructions.
+
+LLM
+
+Prompt:
+
+Plain Text
+A person is 18 years old. Is he an adult?
+
+LLM does not execute logic.
+
+It predicts the most likely next words.
+
+Internally:
+
+Plain Text
+18 years old
+→ Adult
+
+based on patterns learned from billions of documents.
+
+Exercise
+
+Ask ChatGPT:
+
+Plain Text
+What is 2+2?
+
+Then ask:
+
+Plain Text
+Explain how you arrived at the answer.
+
+Notice:
+
+First answer = prediction
+Second answer = reasoning simulation
+
+This concept is fundamental.
+
+Module 2 - Tokens
+
+Every prompt becomes tokens.
+
+Prompt:
+
+Plain Text
+I love AI
+
+becomes
+
+Plain Text
+[I]
+[love]
+[AI]
+
+Models think in tokens.
+
+Why This Matters
+
+Bad Prompt:
+
+Plain Text
+Tell me everything about AI.
+
+Huge scope.
+
+Better:
+
+Plain Text
+Explain prompt engineering for .NET developers in 300 words.
+
+Controlled scope.
+
+Coding Exercise
+
+Count words:
+
+Python
+text = "Explain prompt engineering"
+ 
+tokens = text.split()
+ 
+print(len(tokens))
+
+Real models do something similar but more advanced.
+
+Module 3 - Instruction Following
+
+First real Prompt Engineering topic.
+
+Prompt:
+
+Plain Text
+Write about JWT.
+
+Output varies.
+
+Better:
+
+Plain Text
+Explain JWT.
+ 
+Rules:
+1. Beginner-friendly
+2. Use C# examples
+3. Maximum 200 words
+
+Now AI has instructions.
+
+Coding Example
+Python
+prompt = """
+Explain JWT
+ 
+Rules:
+1. Beginner friendly
+2. Use C# examples
+3. Maximum 200 words
+"""
+Module 4 - Prompt Structure
+
+Every great prompt has four parts.
+
+Plain Text
+ROLE
+TASK
+CONTEXT
+OUTPUT
+
+Example:
+
+Plain Text
+ROLE:
+Senior .NET Architect
+ 
+TASK:
+Explain JWT
+ 
+CONTEXT:
+Audience knows ASP.NET Core
+ 
+OUTPUT:
+Example + Diagram + Summary
+Program Equivalent
+C#
+Teach(
+role,
+task,
+context,
+output
+);
+
+Prompt engineering starts here.
+
+Module 5 - Role Prompting
+
+Most beginners stop here.
+
+Professionals start here.
+
+Prompt:
+
+Plain Text
+Explain REST API
+
+Good.
+
+Prompt:
+
+Plain Text
+Act as a Microsoft .NET Architect.
+ 
+Explain REST API.
+
+Better.
+
+Prompt:
+
+Plain Text
+Act as a Microsoft .NET Architect.
+ 
+Explain REST API to a developer with 2 years of experience.
+ 
+Use ASP.NET Core examples.
+
+Much better.
+
+Coding Exercise
+
+Create roles:
+
+Python
+roles = [
+"Teacher",
+"Architect",
+"Code Reviewer",
+"Tech Lead"
+]
+
+Try same question using each role.
+
+Observe differences.
+
+Module 6 - Context Engineering
+
+This is where most AI quality comes from.
+
+Without Context
+
+Plain Text
+Optimize my API.
+
+With Context
+
+Plain Text
+Optimize my API.
+ 
+Technology:
+.NET 8
+ 
+Database:
+SQL Server
+ 
+Users:
+50,000 daily
+ 
+Average response:
+3 seconds
+
+Huge difference.
+
+Think:
+
+C#
+OptimizeApi(apiInfo);
+
+instead of
+
+C#
+OptimizeApi();
+Module 7 - Output Engineering
+
+Control output.
+
+Prompt:
+
+Plain Text
+Explain Redis
+
+Messy response.
+
+Better:
+
+Plain Text
+Explain Redis.
+ 
+Output:
+ 
+1. Overview
+2. Features
+3. Advantages
+4. ASP.NET Example
+5. Interview Questions
+
+Professional Prompting is often:
+
+Plain Text
+Mostly output control.
+Module 8 - Few Shot Learning
+
+Teach through examples.
+
+Prompt:
+
+Plain Text
+Input:
+deployment done
+ 
+Output:
+Deployment completed successfully.
+ 
+Input:
+api fixed
+ 
+Output:
+API issue resolved.
+ 
+Input:
+database restored
+ 
+Output:
+?
+
+AI learns the pattern.
+
+Equivalent to training with mini samples.
+
+Module 9 - Prompt Chaining
+
+Big topic.
+
+Don't ask:
+
+Plain Text
+Build Amazon.
+
+Break it.
+
+Step 1:
+
+Plain Text
+Create requirements.
+
+Step 2:
+
+Plain Text
+Create architecture.
+
+Step 3:
+
+Plain Text
+Create database.
+
+Step 4:
+
+Plain Text
+Generate APIs.
+
+This is Prompt Chaining.
+
+Coding Example
+Python
+requirements = ai(prompt1)
+ 
+architecture = ai(requirements)
+ 
+database = ai(architecture)
+ 
+apis = ai(database)
+
+This is how AI Agents work.
+
+Module 10 - System Prompts
+
+Most important professional topic.
+
+User sees:
+
+Plain Text
+How do I create an API?
+
+Hidden system prompt:
+
+Plain Text
+You are a Senior .NET Architect.
+ 
+Always explain clearly.
+Always generate production-ready code.
+In Code
+Python
+messages = [
+{
+"role":"system",
+"content":"You are a senior .NET architect."
+},
+{
+"role":"user",
+"content":"Build employee API"
+}
+]
+Module 11 - Building an AI Agent
+
+Now everything comes together.
+
+Agent Loop
+
+Python
+while not completed:
+ 
+think()
+ 
+plan()
+ 
+execute()
+ 
+observe()
+ 
+repeat()
+
+This is the foundation of:
+
+AutoGen
+Semantic Kernel
+LangGraph
+CrewAI
+OpenAI Agents
+Module 12 - Advanced Prompt Engineering
+
+Learn these in order:
+
+1. Zero-Shot Prompting
+Plain Text
+Explain JWT.
+2. One-Shot Prompting
+Plain Text
+Example:
+A→B
+ 
+Now:
+C→?
+3. Few-Shot Prompting
+
+Multiple examples.
+
+4. Chain of Thought
+Plain Text
+Solve step by step.
+5. Tree of Thought
+Plain Text
+Generate 3 solutions.
+Compare.
+Pick best.
+6. Self Reflection
+Plain Text
+Create answer.
+ 
+Review answer.
+ 
+Improve answer.
+7. ReAct Pattern
+Plain Text
+Reason
+Act
+Observe
+Repeat
+
+This powers most modern agents.
+
+Final Project (100% Coding)
+
+Build this progression:
+
+Project 1
+
+AI Chatbot
+
+Project 2
+
+AI SQL Generator
+
+Project 3
+
+AI Code Reviewer
+
+Project 4
+
+AI Resume Analyzer
+
+Project 5
+
+AI Research Agent
+
+Project 6
+
+AI Interview Coach
+
+Project 7
+
+AI Coding Agent
+
+Project 8
+
+Mini ChatGPT Clone
+
+The correct learning order is:
+
+LLM Fundamentals
+Tokens
+Instructions
+Roles
+Context
+Output Formatting
+Few-Shot Learning
+Prompt Chaining
+System Prompts
+Reasoning Patterns
+Agent Design
+Multi-Agent Systems
+
+This sequence takes you from "I can write prompts" to "I can build AI agents and AI applications", which is what companies actually pay Prompt Engineers and AI Engineers for today.
